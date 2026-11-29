@@ -225,7 +225,10 @@ export default defineConfig({
         {
           label: "Showcase",
           collapsed: true,
-          items: [{ autogenerate: { directory: "showcase" } }],
+          items: [
+            { autogenerate: { directory: "showcase" } },
+            { label: "Ratatui Badge", link: "/badge/" },
+          ],
         },
         {
           label: "Templates",
