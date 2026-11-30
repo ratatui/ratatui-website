@@ -323,11 +323,11 @@ for more details.
 
 [`Layout`]: https://docs.rs/ratatui/latest/ratatui/layout/struct.Layout.html
 [`Layout::split`]: https://docs.rs/ratatui/latest/ratatui/layout/struct.Layout.html#method.split
-[`Frame::size()`]: https://docs.rs/ratatui/latest/ratatui/terminal/struct.Frame.html#method.size
+[`Frame::area()`]: https://docs.rs/ratatui/latest/ratatui/struct.Frame.html#method.area
 [`Frame::render_widget`]:
-  https://docs.rs/ratatui/latest/ratatui/terminal/struct.Frame.html#method.render_widget
+  https://docs.rs/ratatui/latest/ratatui/struct.Frame.html#method.render_widget
 [`Frame::render_stateful_widget`]:
-  https://docs.rs/ratatui/latest/ratatui/terminal/struct.Frame.html#method.render_stateful_widget
+  https://docs.rs/ratatui/latest/ratatui/struct.Frame.html#method.render_stateful_widget
 [`Constraint`]: https://docs.rs/ratatui/latest/ratatui/layout/enum.Constraint.html
 [`Flex`]: https://docs.rs/ratatui/latest/ratatui/layout/enum.Flex.html
 [`.spacing(u16)`]: https://docs.rs/ratatui/latest/ratatui/prelude/struct.Layout.html#method.spacing

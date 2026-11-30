@@ -85,4 +85,4 @@ There are several third party widget libraries for making popups easy to use:
 - [tui-confirm-dialog](https://crates.io/crates/tui-confirm-dialog)
 
 [textwrap crate]: https://crates.io/crates/textwrap
-[`Rect`]: https://docs.rs/ratatui/latest/ratatui/struct.Rect.html
+[`Rect`]: https://docs.rs/ratatui/latest/ratatui/layout/struct.Rect.html
