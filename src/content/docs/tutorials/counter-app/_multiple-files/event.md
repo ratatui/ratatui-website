@@ -158,9 +158,9 @@ our `Event` enum.
 
 :::note
 
-Crossterm produces more event types than just `Key`, `Mouse` and `Resize`.
-`FocusGained` and `FocusLost` fire when the terminal window gains or loses focus.
-We explicitly ignore focus events and keep a debug catch-all to reveal other unknown events.
+Crossterm produces more event types than just `Key`, `Mouse` and `Resize`. `FocusGained` and
+`FocusLost` fire when the terminal window gains or loses focus. We explicitly ignore focus events
+and keep a debug catch-all to reveal other unknown events.
 
 :::
 
