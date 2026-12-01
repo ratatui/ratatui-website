@@ -8,10 +8,12 @@ sidebar:
 
 :::tip
 
-See [`tui.rs`](https://github.com/ratatui/crates-tui/blob/main/src/tui.rs) and
-[`events.rs`](https://github.com/ratatui/crates-tui/blob/main/src/events.rs) in the
-[`crates-tui`](https://github.com/ratatui/crates-tui/) repository for a more simpler and modular
-approach to the terminal and event handler code.
+See
+[`tui.rs`](https://github.com/ratatui/crates-tui/blob/c65f9330d2506a905e818e2e967ce4f98327b4e8/src/tui.rs)
+and
+[`events.rs`](https://github.com/ratatui/crates-tui/blob/c65f9330d2506a905e818e2e967ce4f98327b4e8/src/events.rs)
+in the [`crates-tui`](https://github.com/ratatui/crates-tui/) repository for a more simpler and
+modular approach to the terminal and event handler code.
 
 :::
 
