@@ -392,7 +392,7 @@ lines. Here's an example using [`tui-big-text`](https://github.com/joshka/tui-bi
 white square (□) or a replacement character (�).
 
 [box-drawing characters]: https://en.wikipedia.org/wiki/Box-drawing_character
-[braille characters]: https://en.wikipedia.org/wiki/Braille_Patterns#Block
+[braille characters]: https://en.wikipedia.org/wiki/Braille_Patterns#Unicode_Block
 
 To fix this, we recommend you use a [nerd font], this is generally what works the best. [Kreative
 Square] is also a good alternative. Though note that some characters may render a bit differently
