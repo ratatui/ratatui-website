@@ -34,3 +34,8 @@ depends = ["pnpm-install"]
 description = "Run the test suite"
 run = "pnpm test"
 depends = ["pnpm-install"]
+
+[tasks.lint-references]
+description = "Find unused or missing Markdown reference-link definitions"
+run = "pnpm lint:references"
+depends = ["pnpm-install"]
