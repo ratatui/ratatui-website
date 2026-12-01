@@ -185,6 +185,5 @@ whole-screen snapshot, when the complete render needs to have arrived.
 
 [`TestBackend`]: https://docs.rs/ratatui/latest/ratatui/backend/struct.TestBackend.html
 [`insta`]: https://crates.io/crates/insta
-[`cargo-insta`]: https://github.com/mitsuhiko/insta
 [cargo-insta documentation]: https://insta.rs/docs/
 [termlens]: https://github.com/vyncint/termlens
