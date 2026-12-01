@@ -1,0 +1,97 @@
+name: Links
+
+# Check external and internal links in the built site with lychee. External links break for
+# reasons unrelated to any PR (rate limits, outages, items moving between ratatui releases), so
+# this runs on a schedule and reports to an issue instead of gating PRs.
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays at 03:17 UTC
+    - cron: "17 3 * * 1"
+
+permissions: {}
+
+jobs:
+  # Runs lychee with read-only access and publishes its exit code and report for the issue job.
+  link-checker:
+    name: Check links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      exit_code: ${{ steps.lychee.outputs.exit_code }}
+    steps:
+      # The build needs the LFS images. Weekly LFS downloads are cheap enough not to need the
+      # third-party caching checkout used in pnpm-ci.yml.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm astro build
+      - name: Restore lychee cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        with:
+          lycheeVersion: v0.24.2
+          args: --no-progress --root-dir "${{ github.workspace }}/dist" 'dist/**/*.html'
+          output: lychee/report.md
+          fail: false
+          # No links at all means the build or the glob broke, not that the site is clean.
+          failIfEmpty: true
+          jobSummary: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lychee-report
+          path: lychee/report.md
+          if-no-files-found: ignore
+
+  # Only this job can write issues, and it never runs repository code.
+  report:
+    name: Report broken links
+    needs: link-checker
+    if: needs.link-checker.outputs.exit_code != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Download report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: lychee-report
+          path: lychee
+      # Update the open report issue if there is one, so this doesn't open a new issue weekly.
+      - name: Find open report issue
+        id: issue
+        run: >-
+          echo "number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label broken-links --state open
+          --json number --jq '.[0].number')" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Create or update issue
+        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
+        with:
+          issue-number: ${{ steps.issue.outputs.number }}
+          title: Broken links report
+          content-filepath: lychee/report.md
+          labels: broken-links

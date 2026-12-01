@@ -1,0 +1,34 @@
+# Link checker config for https://github.com/lycheeverse/lychee.
+# Run against the built site with `mise run check-links`, which passes --root-dir (it must be
+# an absolute path, so it can't live here).
+
+# Check #anchors too, so renamed docs.rs methods (e.g. #method.size) are caught.
+include_fragments = "anchor-only"
+
+# Cache results for a day so repeated local runs don't hammer external hosts.
+cache = true
+max_cache_age = "1d"
+
+# Starlight builds /faq/ as dist/faq/index.html; links like /faq#anchor need this to resolve.
+index_files = ["index.html"]
+
+max_concurrency = 16
+max_retries = 3
+timeout = 30
+
+# 429 and 503 mean we were throttled (github.com sends 503 under load), not that the link is
+# broken. Accepting them can hide a real 404 for a week, which beats a report full of noise.
+accept = ["200..=299", "429", "503"]
+
+exclude = [
+  # Hosts that block or rate-limit automated requests.
+  '^https?://(www\.)?linkedin\.com/',
+  '^https?://(www\.)?(twitter|x)\.com/',
+  '^https?://(www\.)?reddit\.com/',
+  '^https?://(www\.)?youtube\.com/',
+  '^https?://camo\.githubusercontent\.com/',
+  # Client-side routed; the #/room part is never an HTML anchor.
+  '^https://matrix\.to/',
+  # Local-only URLs used in examples.
+  '^https?://(localhost|127\.0\.0\.1)',
+]

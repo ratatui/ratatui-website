@@ -39,3 +39,9 @@ depends = ["pnpm-install"]
 description = "Find unused or missing Markdown reference-link definitions"
 run = "pnpm lint:references"
 depends = ["pnpm-install"]
+
+[tasks.check-links]
+description = "Build the site and check its links with lychee (needs GITHUB_TOKEN for github.com)"
+run = "lychee --root-dir \"{{config_root}}/dist\" 'dist/**/*.html'"
+depends = ["build"]
+tools = { "cargo:lychee" = "0.24.2" }
