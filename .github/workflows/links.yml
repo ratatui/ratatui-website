@@ -11,6 +11,11 @@ on:
 
 permissions: {}
 
+# A manual run shouldn't overlap the scheduled one; both would update the same report issue.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   # Runs lychee with read-only access and publishes its exit code and report for the issue job.
   link-checker:
@@ -73,7 +78,7 @@ jobs:
     if: needs.link-checker.outputs.exit_code != '0'
     runs-on: ubuntu-latest
     permissions:
-      issues: write
+      issues: write # create or update the broken-links report issue
     steps:
       - name: Download report
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
