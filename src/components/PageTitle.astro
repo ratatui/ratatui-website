@@ -12,11 +12,11 @@ const markdownPath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${entry.id}
 const hasMarkdown = entry.id !== "";
 ---
 
-<div class="page-title">
+{hasMarkdown && <div class="page-title">
   <!-- `_top` is the id Starlight uses for the page title heading. -->
   <h1 id="_top">{entry.data.title}</h1>
-  {hasMarkdown && <PageActions markdownPath={markdownPath} editUrl={editUrl?.href} />}
-</div>
+  <PageActions markdownPath={markdownPath} editUrl={editUrl?.href} />
+</div>}
 
 <style>
   .page-title {
