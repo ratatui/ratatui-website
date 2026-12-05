@@ -235,6 +235,9 @@ constraints. The specific result is non-deterministic when this occurs.
 The [`Flex`] system determines how elements are positioned when the constraints don't perfectly fill
 the available area.
 
+Try the [Constraint Explorer](/examples/layout/constraint-explorer/) to compare flex modes and see
+how changing constraints and spacing affects the same layout.
+
 ### Alignment Strategies
 
 | Flex Variant         | Behavior                                                                                    |
