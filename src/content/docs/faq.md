@@ -408,6 +408,19 @@ special, separate font to render box drawing characters correctly.
   https://github.com/alacritty/alacritty/blob/master/extra/man/alacritty.5.scd#font
 [ITerm2]: https://iterm2.com/documentation-fonts.html
 
+## Why do colors look wrong in some terminals?
+
+[`Color::Rgb`] requests 24-bit color (also called true color). Terminals without true-color support,
+including older versions of macOS Terminal.app, may show different colors or visual glitches instead
+of the expected gradient. This is a terminal capability, not a font setting.
+
+If a demo looks wrong, try it in a terminal that supports true color. If you're writing an app that
+needs to work without true color, offer a palette that uses [`Color::Indexed`] on terminals with 256
+colors, or named colors such as `Color::Blue` for the basic ANSI palette.
+
+[`Color::Rgb`]: https://docs.rs/ratatui/latest/ratatui/style/enum.Color.html#variant.Rgb
+[`Color::Indexed`]: https://docs.rs/ratatui/latest/ratatui/style/enum.Color.html#variant.Indexed
+
 ## Why does text with ANSI color codes show up as `[31m` garbage?
 
 Output from tools like `ls --color`, `git diff`, compilers, or syntax highlighters often contains
