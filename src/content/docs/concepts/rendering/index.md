@@ -25,7 +25,9 @@ In a nutshell:
 - Immediate Mode: You redraw your UI every frame based on your application state. There's no
   permanent widget object in memory.
 
-In `ratatui`, every frame draws the UI anew.
+Ratatui redraws the UI into an in-memory buffer for each frame. It compares that buffer with the
+previous frame and sends the changed cells to the terminal backend, rather than rewriting the whole
+screen. See [Rendering under the hood](/concepts/rendering/under-the-hood/) for details.
 
 ```rust
 loop {
