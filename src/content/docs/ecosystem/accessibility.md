@@ -1,7 +1,8 @@
 ---
 title: Accessibility
 description: >-
-  Accessibility in terminal applications built with Ratatui, current experiments, and related projects.
+  Accessibility in terminal applications built with Ratatui, current experiments and related
+  projects.
 sidebar:
   order: 6
 ---
@@ -12,10 +13,10 @@ work and points to projects exploring the problem.
 
 ## Why this takes application work
 
-Ratatui is an [immediate mode rendering](/concepts/rendering/) library. It writes styled
-characters into terminal cells; it does not retain a tree of controls with names, roles, focus,
-selection, and values. Those semantics belong to each application's state and interaction model,
-so they cannot reliably be recovered from the rendered cells alone.
+Ratatui is an [immediate mode rendering](/concepts/rendering/) library. It writes styled characters
+into terminal cells; it does not retain a tree of controls with names, roles, focus, selection, and
+values. Those semantics belong to each application's state and interaction model, so they cannot
+reliably be recovered from the rendered cells alone.
 
 Making a TUI accessible therefore means exposing a semantic view of the application alongside its
 usual terminal rendering. The application needs to describe useful elements and update that view as
@@ -41,9 +42,9 @@ APIs and integration requirements differ across platforms.
   applications exposing AccessKit trees.
 - The [Ratatui accessibility discussion](https://github.com/ratatui/ratatui/discussions/2888) and
   [experimental AT-SPI pull request](https://github.com/ratatui/ratatui/pull/2739) describe an
-  application-defined semantic tree published through AccessKit to Linux AT-SPI. The author
-  reported testing it with Orca, including focus and selection updates. The prototype is Linux-only,
-  remains experimental, and is not built into Ratatui. Windows and macOS are not covered.
+  application-defined semantic tree published through AccessKit to Linux AT-SPI. The author reported
+  testing it with Orca, including focus and selection updates. The prototype is Linux-only, remains
+  experimental, and is not built into Ratatui. Windows and macOS are not covered.
 
 Some TUIs also offer a non-interactive or simplified text mode. That can help with particular
 workflows, but it is a separate design choice from exposing interactive controls and state to a
