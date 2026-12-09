@@ -2,7 +2,7 @@
 title: Alternatives
 description: Other Rust libraries for building terminal user interfaces, and how they compare.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Ratatui is not the only way to build a terminal interface in Rust. This page covers other libraries
