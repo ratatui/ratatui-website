@@ -265,8 +265,8 @@ cargo run --example=hyperlink
 ## Inline
 
 Demonstrates how to use the
-[`Inline`](https://docs.rs/ratatui/0.30.2/ratatui/enum.Viewport.html#variant.Inline)
-Viewport mode for ratatui apps. Source: [inline.rs](./inline.rs).
+[`Inline`](https://docs.rs/ratatui/0.30.2/ratatui/enum.Viewport.html#variant.Inline) Viewport mode
+for ratatui apps. Source: [inline.rs](./inline.rs).
 
 ```shell
 cargo run --example=inline
