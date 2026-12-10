@@ -7,4 +7,4 @@ sidebar:
 
 - [Display Text](./display-text/)
 - [Style Text](./style-text/)
-- [Overwrite regions](./overwrite-regions/)
+- [Popups](/recipes/render/popups/)

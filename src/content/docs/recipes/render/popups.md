@@ -1,9 +1,9 @@
 ---
-title: "Popups (overwrite regions)"
+title: Popups
 description: Clearing an area before drawing a popup.
 sidebar:
   order: 3
-  label: Popups (overwrite regions)
+  label: Popups
 ---
 
 :::tip[TLDR]
