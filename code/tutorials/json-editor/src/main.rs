@@ -47,12 +47,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     // ANCHOR_END: ending_boilerplate
 
     // ANCHOR: final_print
-    if let Ok(do_print) = res {
-        if do_print {
-            app.print_json()?;
-        }
-    } else if let Err(err) = res {
-        println!("{err:?}");
+    if res? {
+        app.print_json()?;
     }
 
     Ok(())
