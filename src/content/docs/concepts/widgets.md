@@ -66,7 +66,8 @@ pub trait Widget {
 ### StatefulWidget
 
 The [`StatefulWidget`] trait is similar to the [`Widget`] trait, but also includes a state that can
-be managed and updated during rendering.
+be managed and updated during rendering. See [Stateful Widgets](/concepts/stateful-widgets/) for an
+example of keeping selection and scrolling state between frames.
 
 ```rust
 pub trait StatefulWidget {
@@ -126,9 +127,8 @@ terminal.draw(|frame| {
 });
 ```
 
-These methods internally call the `render` function on the [`Widget`] or [`StatefulWidget`] trait,
-which will then call the `render` function on the specific [`WidgetRef`] or [`StatefulWidgetRef`]
-that you have implemented.
+Each method calls the matching trait's render method. Implementing [`Widget`] or [`StatefulWidget`]
+does not require implementing either of the unstable reference traits.
 
 A common compositional pattern is to only have a single root widget (the `App` struct in the example
 below) that is passed to `Frame::render_widget()` and then within that and other widgets, you call
