@@ -483,6 +483,18 @@ You want to write the code like this instead:
   }
 ```
 
+## How do I redraw after another command writes to the terminal?
+
+After the command finishes and your app has restored its TUI setup, call `terminal.clear()?` before
+the next `terminal.draw(...)` call.
+
+Ratatui compares the current frame with the previous frame and writes only changed cells. Output
+from another command can change what's on screen without changing Ratatui's previous frame. Clearing
+the terminal also resets that saved frame, so the next draw repaints the UI even if your app state
+hasn't changed. See [Rendering under the hood](/concepts/rendering/under-the-hood/) for how the
+buffers work, or [Spawning Vim](/recipes/apps/spawn-vim/) for an example of handing the terminal to
+another program.
+
 ## Should I use `stdout` or `stderr`?
 
 When using `crossterm`, application developers have the option of rendering to `stdout` or `stderr`.
