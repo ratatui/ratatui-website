@@ -32,7 +32,7 @@ APIs and integration requirements differ across platforms.
 
 - [AccessKit](https://accesskit.dev/) provides a platform-independent model for describing
   accessibility trees. It is used by the Ratatui accessibility prototype below.
-- [AT-SPI](https://gnome.pages.gitlab.gnome.org/at-spi2-core/) is the Linux accessibility
+- [AT-SPI](https://gnome.pages.gitlab.gnome.org/at-spi2-core/devel-docs/) is the Linux accessibility
   infrastructure used to expose application semantics to clients such as screen readers.
 - [Orca](https://orca.gnome.org/) is a free, open-source screen reader for Linux. It was used to
   validate the Ratatui proof of concept.
