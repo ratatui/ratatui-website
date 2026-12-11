@@ -416,7 +416,9 @@ of the expected gradient. This is a terminal capability, not a font setting.
 
 If a demo looks wrong, try it in a terminal that supports true color. If you're writing an app that
 needs to work without true color, offer a palette that uses [`Color::Indexed`] on terminals with 256
-colors, or named colors such as `Color::Blue` for the basic ANSI palette.
+colors, or named colors such as `Color::Blue` for the basic ANSI palette. See
+[Choose Colors for Every Terminal](/recipes/render/choose-colors/) for how to detect support and
+switch themes.
 
 [`Color::Rgb`]: https://docs.rs/ratatui/latest/ratatui/style/enum.Color.html#variant.Rgb
 [`Color::Indexed`]: https://docs.rs/ratatui/latest/ratatui/style/enum.Color.html#variant.Indexed
