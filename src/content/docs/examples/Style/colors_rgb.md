@@ -9,6 +9,10 @@ in any style field. Uses a half block technique to render two square-ish pixels 
 single rectangular terminal cell. Source
 [main.rs](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/examples/apps/colors-rgb/src/main.rs).
 
+This example needs a terminal that supports 24-bit color (truecolor), and may look wrong in others.
+See [Choose Colors for Every Terminal](/recipes/render/choose-colors/) for how to support both in
+your own app.
+
 ```shell title=run example
 git clone https://github.com/ratatui/ratatui.git --branch ratatui-v0.30.2 --depth 1
 cd ratatui
