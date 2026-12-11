@@ -528,6 +528,22 @@ If you want to know more, we recommend reading
 
 [`BufWriter`]: https://doc.rust-lang.org/std/io/struct.BufWriter.html
 
+## How do I fix my terminal after a panic?
+
+If the shell prompt looks wrong or typing no longer echoes after a TUI exits, the app may have left
+the terminal in raw mode or on the alternate screen. On macOS or Linux, try typing `reset` and
+pressing Enter, even if you can't see what you type. If that doesn't work, or you're using a Windows
+console, open a new terminal tab or window.
+
+If you're developing the app with Ratatui's default terminal, [`ratatui::init`] installs a panic
+hook that restores the terminal before calling the previous hook. [`ratatui::run`] uses this setup
+as well. If you initialize the terminal yourself or replace the panic hook, see
+[Setup Panic Hooks](/recipes/apps/panic-hooks/) for how to restore the terminal before reporting the
+panic.
+
+[`ratatui::init`]: https://docs.rs/ratatui/latest/ratatui/fn.init.html
+[`ratatui::run`]: https://docs.rs/ratatui/latest/ratatui/fn.run.html
+
 ## How do I avoid panics due to out of range calls on the Buffer?
 
 In general, most of the code in Ratatui was not designed around using `Result`s to prevent panics.
