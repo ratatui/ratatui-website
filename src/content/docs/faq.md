@@ -411,8 +411,8 @@ special, separate font to render box drawing characters correctly.
 ## Why do colors look wrong in some terminals?
 
 [`Color::Rgb`] requests 24-bit color (also called true color). Terminals without true-color support,
-including older versions of macOS Terminal.app, may show different colors or visual glitches instead
-of the expected gradient. This is a terminal capability, not a font setting.
+including older versions of macOS Terminal.app, may show visual glitches or different colors instead
+of the intended ones. This is a terminal capability, not a font setting.
 
 If a demo looks wrong, try it in a terminal that supports true color. If you're writing an app that
 needs to work without true color, offer a palette that uses [`Color::Indexed`] on terminals with 256
