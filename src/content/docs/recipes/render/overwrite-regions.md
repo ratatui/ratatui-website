@@ -2,7 +2,7 @@
 title: "Popups (overwrite regions)"
 description: Clearing an area before drawing a popup.
 sidebar:
-  order: 3
+  order: 4
   label: Popups (overwrite regions)
 ---
 
