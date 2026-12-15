@@ -123,3 +123,7 @@ You can read more about the
 [`Color` enum](https://docs.rs/ratatui/latest/ratatui/style/enum.Color.html) and
 [`Modifier`](https://docs.rs/ratatui/latest/ratatui/style/struct.Modifier.html) in the reference
 documentation online.
+
+`Color::Rgb` doesn't work in every terminal. See
+[Choose Colors for Every Terminal](/recipes/render/choose-colors/) for how to detect support and
+fall back to other colors.
