@@ -12,11 +12,15 @@ const markdownPath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${entry.id}
 const hasMarkdown = entry.id !== "";
 ---
 
-{hasMarkdown && <div class="page-title">
-  <!-- `_top` is the id Starlight uses for the page title heading. -->
-  <h1 id="_top">{entry.data.title}</h1>
-  <PageActions markdownPath={markdownPath} editUrl={editUrl?.href} />
-</div>}
+{hasMarkdown ? (
+  <div class="page-title">
+    <h1 id="_top">{entry.data.title}</h1>
+    <PageActions markdownPath={markdownPath} editUrl={editUrl?.href} />
+  </div>
+) : (
+  /* Keep Starlight's skip link target without adding a visible title above the hero. */
+  <h1 id="_top" class="sr-only" tabindex="-1">{entry.data.title}</h1>
+)}
 
 <style>
   .page-title {
