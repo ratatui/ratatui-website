@@ -38,8 +38,9 @@ APIs and integration requirements differ across platforms.
   validate the Ratatui proof of concept.
 - [Accerciser](https://gitlab.gnome.org/GNOME/accerciser) lets developers inspect the AT-SPI tree
   exposed by an application.
-- [xa11y](https://github.com/AccessKit/xa11y) explores automated accessibility checks for
-  applications exposing AccessKit trees.
+- [xa11y](https://github.com/xa11y/xa11y) is a library for finding and driving the controls that
+  desktop applications expose through the accessibility APIs on Linux, macOS, and Windows. It can be
+  used for end-to-end tests.
 - The [Ratatui accessibility discussion](https://github.com/ratatui/ratatui/discussions/2888) and
   [experimental AT-SPI pull request](https://github.com/ratatui/ratatui/pull/2739) describe an
   application-defined semantic tree published through AccessKit to Linux AT-SPI. The author reported
