@@ -121,7 +121,6 @@ mod tui;
 use color_eyre::eyre::Result;
 use ratatui::{Frame, crossterm::event::KeyCode::Char, widgets::Paragraph};
 use tui::Event;
-use tui::Event;
 
 // App state
 struct App {
