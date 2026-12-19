@@ -141,6 +141,10 @@ export default defineConfig({
               link: "/concepts/widgets/",
             },
             {
+              label: "Stateful Widgets",
+              link: "/concepts/stateful-widgets/",
+            },
+            {
               label: "Layout",
               link: "/concepts/layout/",
             },
