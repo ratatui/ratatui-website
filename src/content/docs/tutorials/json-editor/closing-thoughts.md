@@ -24,7 +24,8 @@ You can test this application by yourself by running:
 cargo run > test.json
 ```
 
-and double checking the output.
+Choose `y` at the exit prompt to write the JSON to `test.json`, then check the file. The interface
+and any errors are written to `stderr`, not to the JSON file.
 
 ### Main.rs
 
