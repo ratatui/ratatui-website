@@ -33,7 +33,7 @@
     "hast-util-select": "^7.0.0",
     "hastscript": "^9.0.3",
     "marked": "^18.4.2",
-    "mermaid": "^12.2.0",
+    "mermaid": "^13.0.0",
     "octokit": "^5.0.7",
     "remark-custom-heading-id": "^2.0.0",
     "remark-svgbob": "^2.0.0",
