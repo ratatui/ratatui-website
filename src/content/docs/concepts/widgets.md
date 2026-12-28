@@ -48,9 +48,8 @@ basic functionality for rendering and managing the state of a Widget.
 Additionally, the [`WidgetRef`] and [`StatefulWidgetRef`] traits allow for rendering widgets by
 reference, which can be useful for storing and rendering collections of widgets. The latter two
 traits were added in Ratatui 0.26 and are at the time of writing, gated by an unstable feature flag,
-so there may be limited third party use of these traits. All the internal widgets have been updated
-to implement the ref traits and there is also a blanket implementation of
-`Widget for &T where T: WidgetRef`.
+so there may be limited third party use of these traits. Most internal widgets implement
+`Widget` for a reference, so they can be rendered without being consumed.
 
 ### Widget
 
@@ -294,7 +293,7 @@ struct GreetingWidget {
 impl WidgetRef for GreetingWidget {
     fn render_ref(&self, area: Rect, buf: &mut Buffer) {
         let hello = Span::raw("Hello, ");
-        let name = Span::styled(self.name, Modifier::BOLD);
+        let name = Span::styled(&self.name, Modifier::BOLD);
         let line = Line::from(vec![hello, name]);
         line.render(area, buf);
     }
@@ -310,7 +309,7 @@ struct App {
 
 // and then later:
 
-frame.render_widget_ref(&app.greeting, area);
+app.greeting.render_ref(area, frame.buffer_mut());
 ```
 
 In situations where there is a collection of widgets of different types, or a single widget that
