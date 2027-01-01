@@ -109,6 +109,36 @@ cargo make build
 
 ### Tests
 
+Start with Cargo in your [Ratatui library checkout](https://github.com/ratatui/ratatui), not in the
+website repository:
+
+```sh
+cargo test
+cargo test -p ratatui-core --lib
+cargo test -p ratatui-core --lib fg_can_be_stylized
+cargo test -p ratatui-core --lib fg_can_be_stylized -- --nocapture
+```
+
+The first command runs the default test targets. Use `-p` to select the crate you are working on and
+`--lib` to run only its library unit tests, skipping integration and doc tests. The test name
+filters by substring. To see output such as `println!` messages as tests run, pass `--nocapture`
+after `--`, which separates test runner options from Cargo's own options.
+
+The [`fg_can_be_stylized` test][style-test] is a parameterized test built with `rstest`. Each
+`#[case(...)]` supplies a style and an expected color to the two `#[case]` parameters. The same
+assertion runs separately for each case, so a failure identifies which case broke. If you add
+another color to this test, add a case rather than duplicating the assertion.
+
+If you already use [cargo-nextest](https://nexte.st/docs/selecting/), you can select the same tests
+with `cargo nextest run -p ratatui-core fg_can_be_stylized`. Nextest is optional; use `cargo test`
+for doc tests.
+
+These commands help when contributing to Ratatui itself. If you are testing your own app or its
+rendered UI, see the [testing recipes](/recipes/testing/).
+
+[style-test]:
+  https://github.com/ratatui/ratatui/blob/9998415ad5459aec3a461b4478f5c25c4edc4a4f/ratatui-core/src/style.rs#L1188-L1208
+
 The [test coverage](https://app.codecov.io/gh/ratatui/ratatui) of the crate is reasonably good, but
 this can always be improved. Focus on keeping the tests simple and obvious and write unit tests for
 all new or modified code. Beside the usual doc and unit tests, one of the most valuable test you can
