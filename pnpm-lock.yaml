@@ -88,8 +88,8 @@ importers:
         version: 3.0.0
     devDependencies:
       '@fontsource/fira-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -838,8 +838,8 @@ packages:
   '@expressive-code/plugin-text-markers@0.44.4':
     resolution: {integrity: sha512-cfjqsNh4oYikxFeylXKhZ0BxvrwIIztu+g5JFFObYMO3YTmHwv66DrHCh91wTgTGz0q4+Tj/iTIYkngqCpX0Cg==}
 
-  '@fontsource/fira-mono@5.3.1':
-    resolution: {integrity: sha512-RQ+cZ3Os9Qh7TQGZJbB8DWik5KaBOdD06IwY6W3SDcdfKL0gT0akCZ7Ly81xrq4O0Hl3Y9HMUXx+h4DwEAABEg==}
+  '@fontsource/fira-mono@6.0.0':
+    resolution: {integrity: sha512-7LUjN4PAdBYfbcf0Z9TgQ9yj5xZsXPv+a12PfQUGDWWOF4dRoy4fk2yhMWoQ5X1ZHIehAh5sO4u4nxC1sY7Ugw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -5023,7 +5023,7 @@ snapshots:
     dependencies:
       '@expressive-code/core': 0.44.4
 
-  '@fontsource/fira-mono@5.3.1': {}
+  '@fontsource/fira-mono@6.0.0': {}
 
   '@img/colour@1.1.0': {}
 

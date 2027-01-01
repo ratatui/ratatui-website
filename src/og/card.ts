@@ -35,7 +35,7 @@ function loadAssets() {
   assets ??= (async () => {
     const font = (weight: number) =>
       readFile(
-        require.resolve(`@fontsource/fira-mono/files/fira-mono-latin-${weight}-normal.woff`),
+        require.resolve(`@fontsource/fira-mono/files/fira-mono-latin-${weight}-normal.woff2`),
       );
     const logo = await readFile(join(root, "src/assets/hero-dark.png"));
     return {
