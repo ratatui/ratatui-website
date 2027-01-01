@@ -83,8 +83,9 @@ important that we handle our error in such a way that we can call this last piec
 {{#include @code/tutorials/json-editor/src/main.rs:final_print}}
 ```
 
-The if statement at the end of boilerplate checks if the `run_app` function errored, or if it
-returned an `Ok` state. If it returned an `Ok` state, we need to check if we should print the json.
+After restoring the terminal, `res?` propagates a `run_app` error. Rust reports that error on
+`stderr` and exits unsuccessfully, so it does not appear in the JSON output. On success, the
+returned boolean tells us whether to write JSON to `stdout`.
 
 If we call our print function before we call `execute!(LeaveAlternateScreen)`, our prints will be
 rendered on an old screen and lost when we leave the alternate screen. (For more information on how
