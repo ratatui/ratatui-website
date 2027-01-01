@@ -23,6 +23,9 @@ updates:
       # https://github.com/withastro/astro/issues/17268
       - dependency-name: "typescript"
         versions: ["7.x"]
+      # v6 ships only .woff2 files, which satori (src/og/card.ts) cannot read
+      - dependency-name: "@fontsource/fira-mono"
+        update-types: ["version-update:semver-major"]
     groups:
       js-dependencies:
         patterns: ["*"]
