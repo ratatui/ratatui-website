@@ -8,4 +8,4 @@ sidebar:
 - [Display Text](./display-text/)
 - [Style Text](./style-text/)
 - [Choose Colors](./choose-colors/)
-- [Overwrite regions](./overwrite-regions/)
+- [Popups](/recipes/render/popups/)
