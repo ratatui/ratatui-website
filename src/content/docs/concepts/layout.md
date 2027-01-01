@@ -62,7 +62,7 @@ calculates the appropriate size and placement for each rectangle based on the sp
 
 Once you have defined your layout (or a set of nested layouts), you can use one of the rectangle
 areas derived from such layout to render your widget. This can be achieved by calling either the
-[`Frame::render_widget`] or [`frame::render_stateful_widget`] methods:
+[`Frame::render_widget`] or [`Frame::render_stateful_widget`] methods:
 
 ```rust
 frame.render_widget(
