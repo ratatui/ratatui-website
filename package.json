@@ -61,7 +61,6 @@
     "prettier": "3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-organize-imports": "^4.3.0",
-    "prettier-plugin-svelte": "^4.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "rehype": "^13.0.2",
     "remark": "^15.0.1",
